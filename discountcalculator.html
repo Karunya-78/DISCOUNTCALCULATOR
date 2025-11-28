@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PriceDropper</title>
+</head>
+<body>
+  <h2>PriceDropper - Discount Calculator</h2>
+
+  Original Price: <input type="text" id="price"><br><br>
+  Discount %: <input type="text" id="discount"><br><br>
+  <button onclick="calculate()">Calculate</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      var price = parseFloat(document.getElementById('price').value);
+      var discount = parseFloat(document.getElementById('discount').value);
+
+      if(isNaN(price) || isNaN(discount)) {
+        document.getElementById('result').innerText = "Please enter valid numbers!";
+        return;
+      }
+
+      var finalAmount = price - (price * discount / 100);
+      document.getElementById('result').innerText = "Final Price: " + finalAmount.toFixed(2);
+    }
+  </script>
+</body>
+</html>
